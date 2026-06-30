@@ -5,6 +5,8 @@ import org.example.votingcal.repo.VRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class VService {
 
@@ -19,4 +21,10 @@ public class VService {
         }
         return repo.save(v);
     }
+
+    public List<VEntity> getByEle(boolean isEligible)
+    {
+        return repo.findByIsEligible(isEligible);
+    }
+
 }
